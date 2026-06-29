@@ -1,0 +1,162 @@
+/* ====== Fiquei com muitas dúvidas se faria ele claro ou escuro então decidi fazer um modo claro e escuro, então decidi fazer com nome solar e lunar pelas cores =====*/
+
+/* ====== MODO SOLAR =====*/
+
+/* ===== PALETA DE CORES =====
+   Guardei minhas cores em variáveis pra avaliar as oções no site todo.
+   Depois é só usar var(--nome) pra chamar a cor. */
+
+   :root{
+    --fundo: #FBF7F2;           /* Um branco um pouco menos frio*/
+    --texto: #2E2A26;           /* O marrom escuro para deixar o texto centrado*/
+    --destaque: #C75D43;        /*Terracota para chamar mais atenção*/
+    --destaque2: #E0A458;       /*Mostarda*/
+    --frio: #2A6F6B;            /*Notei que precisava de um contraste frio*/
+   }
+
+/* ===== Ajustes básicos gerais, tamanhos, larguras, bordas =====*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Corpo da página =====*/
+
+body{
+    font-family:'Poppins', Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;               /*para dar espaço entre as linhas e um respiro*/
+}
+
+/* ===== Menu =====*/
+header{
+    background-color: var(--texto); /*A barra vai ser escura para estar em destaque*/
+    padding: 15px 30px; 
+    position: sticky;               /* Menu se mantém no topo quando rolarem a página*/
+    top:0;
+    z-index: 100;                   /*Deixa por cima do restante*/
+}
+
+.logo{
+    text-align: center;
+    color: var(--fundo);
+    margin-bottom: 8px;
+}
+
+nav ul{
+    list-style: none;               /*tira os círculos do menu*/
+    display: flex;                  /*deixa o texto do menu lado a lado*/
+    gap:25px;                       /*Dá espaçamento entre cada link*/
+    justify-content: center;        /*Centraliza o menu*/
+}
+
+nav a {
+    color: var(--fundo);            /*texto vai ficar destacado e combinar com o fundo*/
+    text-decoration:none;           /*A linha sai*/
+    font-weight: bold;
+    transition: color 0.3s; 
+}
+/*O transition com o hover vai mudar a cor suavemente quando passar o mouse em cima das palavras do menu*/
+nav a:hover{
+    color: var(--destaque2); 
+}
+
+/* ===== Layout para cada seção =====*/
+
+section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 30px;
+    scroll-margin-top: 130px;   /*espaço pro menu fixo, porque estava havendo um erro ao testar em celulares ou tablets (ctrl + shift + m) que tampava os títulos */
+}
+
+/* ===== Título =====*/
+              
+h1, h2 {
+    color: var(--destaque);
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: var(--frio);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* ===== Mais um respiro na tabela =====*/
+
+li{
+    margin-bottom: 6px;
+}
+
+
+/* ===== MODO LUNAR =====*/
+/*aqui as cores trocam pra modo escuro*/
+
+body.dark {                         /* Aqui fica o fundo escuro e texto claro*/
+    --fundo: #1B2230;  
+    --texto: #EAF0F6;
+}
+
+/* no modo lunar, os títulos quentes viram frios */
+body.dark h1,
+body.dark h2 {
+    color: #7FC9C3;   /* está mais claro, era pra ser #2A6F6B mas pensei que poderia ficar muito difícil de ler */
+}
+
+
+body.dark h3 {
+    color: var(--destaque);        /*E deixei terracota como cor de contraste*/
+}
+
+/*Não gostei de como o botão estava, então arrumei ele*/
+#botaoTema {
+    display: block;
+    margin: 10px auto 0;           /*abaixo do menu pra ficar visível*/
+    background-color: var(--destaque);
+    color:var(--fundo);
+    border: none;
+    padding:  8px 16px;
+    border-radius: 20px;           /*Como meu texto era todo arredondado deixei a borda do botão redonda*/
+    cursor: pointer;
+}
+
+/* no modo lunar, o botão muda de cor pra combinar com a noite */
+body.dark #botaoTema {
+    background-color: var(--frio);
+    color: var(--texto);
+}
+
+/*Arrumando o formulário, para ficar visualmente agradável*/
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+label{
+    font-weight: bold;
+}
+
+input,textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+button[type="submit"]{
+    background-color: var(--destaque);
+    color:var(--fundo);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    width: fit-content;
+}
